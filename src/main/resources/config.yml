@@ -1,0 +1,56 @@
+# ItemExecutor 主配置文件
+# 用于配置插件全局设置和指令元的禁用/启用状态
+
+# ==================== 插件设置 ====================
+settings:
+  # 检测间隔（tick），1 tick = 50ms，默认每 tick 检测一次
+  check_interval: 1
+  # 是否在控制台显示详细的规则检测日志
+  debug: false
+
+# ==================== 规则设置 ====================
+# 可以在这里全局启用/禁用规则
+# 被禁用的规则将不会被加载
+rules:
+  # 示例：禁用某个规则
+  # disabled_rules:
+  #   - example_sprint_speed
+  #   - my_old_rule
+  disabled_rules: []
+
+# ==================== 指令元禁用列表 ====================
+# 被禁用的条件指令元在检测时会默认返回 true（视为满足条件）
+# 被禁用的动作指令元不会执行任何操作
+#
+# 条件指令元ID格式：
+#   behavior.sprinting, behavior.jumping, behavior.swimming...
+#   item.main_hand.diamond_sword, item.helmet.diamond...
+#   status.health.low, status.potion.speed...
+#   damage.any, damage.by_player, damage.fall...
+#   location.in_water, location.height.high...
+#   time.day, time.night, time.weather_clear...
+#   interact.left_click, interact.right_click...
+#   target.looking_at_player, target.looking_at_mob...
+#
+# 动作指令元ID格式：
+#   action.teleport.home, action.teleport.up...
+#   action.potion.speed, action.potion.jump...
+#   action.spawn.wolf, action.spawn.zombie...
+#   action.give.golden_apple, action.give.diamond...
+#   action.heal.full, action.heal.half...
+#   action.explosion.small, action.lightning.effect...
+#   action.sound.level_up, action.sound.note...
+#   action.particle.flame, action.particle.heart...
+#   action.message.notify, action.command.say...
+
+meta:
+  # 禁用的条件指令元列表
+  disabled_conditions:
+    # - behavior.sleeping
+    # - damage.void
+    # - location.in_cave
+
+  # 禁用的动作指令元列表
+  disabled_actions:
+    # - action.explosion.small
+    # - action.lightning.effect

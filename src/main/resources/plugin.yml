@@ -1,0 +1,19 @@
+name: ItemExecutor
+version: '${project.version}'
+main: top.mcocet.itemexecutor.ItemExecutor
+api-version: '1.13'
+folia-supported: true
+authors: [MCOCET]
+description: 自定义物品交互
+website: https://home.mcocet.top
+commands:
+  itemexecutor:
+    description: ItemExecutor 主指令
+    usage: /itemexecutor <reload|reload-rule|delete-rule|create-rule|list|info|help>
+    aliases: [ie, itemex]
+    permission: itemexecutor.admin
+    permission-message: "&c你没有权限执行此指令！"
+permissions:
+  itemexecutor.admin:
+    description: ItemExecutor 管理权限
+    default: op
