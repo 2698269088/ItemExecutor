@@ -283,13 +283,25 @@ public class MetaRegistry {
         conditionMetas.put("interact.left_click", new ConditionMeta(
                 "interact.left_click",
                 "interact",
-                "检测玩家是否左键点击",
+                "检测玩家是否左键点击（方块或空气）",
+                new InteractCondition(InteractCondition.InteractType.LEFT_CLICK)
+        ));
+        conditionMetas.put("interact.left_click_block", new ConditionMeta(
+                "interact.left_click_block",
+                "interact",
+                "检测玩家是否左键点击方块",
                 new InteractCondition(InteractCondition.InteractType.LEFT_CLICK_BLOCK)
         ));
         conditionMetas.put("interact.right_click", new ConditionMeta(
                 "interact.right_click",
                 "interact",
-                "检测玩家是否右键点击",
+                "检测玩家是否右键点击（方块或空气）",
+                new InteractCondition(InteractCondition.InteractType.RIGHT_CLICK)
+        ));
+        conditionMetas.put("interact.right_click_block", new ConditionMeta(
+                "interact.right_click_block",
+                "interact",
+                "检测玩家是否右键点击方块",
                 new InteractCondition(InteractCondition.InteractType.RIGHT_CLICK_BLOCK)
         ));
         conditionMetas.put("interact.use_item", new ConditionMeta(

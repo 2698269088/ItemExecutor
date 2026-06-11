@@ -556,6 +556,17 @@ public class ConfigLoader {
             }
         }
 
+        // 交互条件
+        List<String> interacts = section.getStringList("interact");
+        for (String interact : interacts) {
+            try {
+                InteractCondition.InteractType type = InteractCondition.InteractType.valueOf(interact.toUpperCase());
+                conditions.add(new InteractCondition(type));
+            } catch (IllegalArgumentException e) {
+                plugin.getLogger().warning("未知的交互类型: " + interact);
+            }
+        }
+
         return conditions;
     }
 

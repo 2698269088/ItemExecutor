@@ -23,6 +23,7 @@ public class PlayerTickListener implements Listener {
     private final RuleManager ruleManager;
     private final SchedulerAdapter scheduler;
     private Object checkTask;
+    private PacketInteractListener packetInteractListener;
 
     public PlayerTickListener(ItemExecutor plugin, RuleManager ruleManager) {
         this.plugin = plugin;
@@ -38,8 +39,14 @@ public class PlayerTickListener implements Listener {
         Bukkit.getPluginManager().registerEvents(this, plugin);
         // 注册伤害条件事件监听
         Bukkit.getPluginManager().registerEvents(new DamageCondition(DamageCondition.DamageType.ANY), plugin);
-        // 注册交互条件事件监听
+        // 注册交互条件事件监听（Bukkit 事件作为回退）
         Bukkit.getPluginManager().registerEvents(new InteractCondition(InteractCondition.InteractType.CLICK_ANY), plugin);
+        // 尝试注册 ProtocolLib 数据包监听
+        packetInteractListener = new PacketInteractListener(plugin);
+        packetInteractListener.register();
+        if (packetInteractListener.isProtocolLibAvailable()) {
+            InteractCondition.setUsePacketListener(true);
+        }
         // 启动定时检测任务（每 tick 执行一次）
         // Folia 要求 delay >= 1，所以使用 1L 而不是 0L
         checkTask = scheduler.runGlobalTimer(() -> ruleManager.checkAllPlayers(), 1L, 1L);
@@ -52,6 +59,9 @@ public class PlayerTickListener implements Listener {
         if (checkTask != null) {
             scheduler.cancelGlobalTimer(checkTask);
             checkTask = null;
+        }
+        if (packetInteractListener != null) {
+            packetInteractListener.unregister();
         }
     }
 

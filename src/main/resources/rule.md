@@ -219,6 +219,40 @@ conditions:
     - WEATHER_STORM
 ```
 
+### 交互条件（interact）
+
+检测玩家的点击交互行为：
+
+| 值 | 说明 |
+|---|---|
+| `LEFT_CLICK` | 左键点击（方块或空气） |
+| `LEFT_CLICK_BLOCK` | 左键点击方块 |
+| `LEFT_CLICK_AIR` | 左键点击空气 |
+| `RIGHT_CLICK` | 右键点击（方块或空气） |
+| `RIGHT_CLICK_BLOCK` | 右键点击方块 |
+| `RIGHT_CLICK_AIR` | 右键点击空气 |
+| `USE_ITEM` | 使用物品（右键） |
+| `CLICK_ANY` | 任意点击 |
+
+示例：
+```yaml
+conditions:
+  interact:
+    - RIGHT_CLICK      # 右键点击触发
+```
+
+配合物品条件实现"手持特定物品点击触发"：
+```yaml
+conditions:
+  interact:
+    - RIGHT_CLICK
+  items:
+    main_hand:
+      material: IRON_BLOCK
+```
+
+**注意**：交互条件使用 ProtocolLib 数据包监听（如果安装了 ProtocolLib），比 Bukkit 事件更可靠，不受其他插件取消事件的影响。
+
 ### 目标条件（target）
 
 检测玩家视线指向的目标：
@@ -588,6 +622,60 @@ actions:
     pitch: 1.0
 ```
 
+### 示例5：手持铁块左键点击执行指令
+
+文件名：`iron_block_say.yml`
+
+```yaml
+name: "铁块喊话"
+enabled: true
+cooldown: 20
+
+conditions:
+  interact:
+    - LEFT_CLICK       # 左键点击触发
+  items:
+    main_hand:
+      material: IRON_BLOCK
+
+actions:
+  player_commands:
+    - "say 123"
+  messages:
+    - "&7你拿着铁块喊了一声 123！"
+  sound:
+    name: "ENTITY_VILLAGER_YES"
+    volume: 1.0
+    pitch: 1.0
+```
+
+### 示例6：手持金锭潜行时执行传送指令
+
+文件名：`gold_ingot_teleport.yml`
+
+```yaml
+name: "金锭传送点"
+enabled: true
+cooldown: 0
+
+conditions:
+  behavior:
+    - SNEAKING
+  items:
+    main_hand:
+      material: GOLD_INGOT
+
+actions:
+  player_commands:
+    - "tpsp"
+  messages:
+    - "&e已执行传送点指令！"
+  sound:
+    name: "BLOCK_NOTE_BLOCK_PLING"
+    volume: 1.0
+    pitch: 1.5
+```
+
 ## 游戏内指令
 
 | 指令 | 权限 | 说明 |
@@ -609,6 +697,8 @@ actions:
 5. 动作会**依次执行**，如果某个动作失败，后续动作仍会继续
 6. 物品名称检测区分大小写，支持颜色代码
 7. **计时器**：如果配置了 `timer`，条件需要**持续满足**指定时间后才触发（不是瞬间满足）
+8. **交互条件**：使用 ProtocolLib 数据包监听（如果已安装），比 Bukkit 事件更可靠
+9. **右键点击**：1.9+ 版本右键空气时发送 `USE_ITEM` 数据包，已兼容处理
 
 ## 计时器（timer）
 
